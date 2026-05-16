@@ -46,7 +46,7 @@ export default function EvaluatePage() {
   });
 
   // Difficulty selection
-  const [difficulty, setDifficulty] = useState<"easy" | "medium" | "rigid">("medium");
+  const [difficulty, setDifficulty] = useState<"easy" | "medium" | "hard">("medium");
 
   // ----- Reference material handlers -----
   const addReferenceMaterial = () => {
@@ -182,50 +182,50 @@ export default function EvaluatePage() {
     </div>
   );
 
-  const renderReferenceMaterialItem = (
-    item: { id: number; file: File | null },
-    index: number
-  ) => (
-    <div key={item.id} className="flex items-center gap-3">
-      <div className="flex-1 border rounded-xl p-5 bg-muted/20">
-        {item.file ? (
-          <div className="flex items-center justify-between">
-            <span className="text-sm">{item.file.name}</span>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => updateReferenceFile(item.id, null)}
-            >
-              <X className="h-4 w-4" />
-            </Button>
-          </div>
-        ) : (
-          <div>
-            <Label htmlFor={`ref-${item.id}`} className="sr-only">
-              Reference file {index + 1}
-            </Label>
-            <Input
-              id={`ref-${item.id}`}
-              type="file"
-              accept=".pdf"
-              onChange={(e) =>
-                updateReferenceFile(item.id, e.target.files?.[0] ?? null)
-              }
-            />
-          </div>
-        )}
-      </div>
-      {index !== 0 && (
-        <Button
-          size="icon"
-          variant="destructive"
-          onClick={() => removeReferenceMaterial(item.id)}
-        >
-          <Trash2 className="h-4 w-4" />
-        </Button>
-      )}
-    </div>
-  );
+  // const renderReferenceMaterialItem = (
+  //   item: { id: number; file: File | null },
+  //   index: number
+  // ) => (
+  //   <div key={item.id} className="flex items-center gap-3">
+  //     <div className="flex-1 border rounded-xl p-5 bg-muted/20">
+  //       {item.file ? (
+  //         <div className="flex items-center justify-between">
+  //           <span className="text-sm">{item.file.name}</span>
+  //           <Button
+  //             variant="ghost"
+  //             size="icon"
+  //             onClick={() => updateReferenceFile(item.id, null)}
+  //           >
+  //             <X className="h-4 w-4" />
+  //           </Button>
+  //         </div>
+  //       ) : (
+  //         <div>
+  //           <Label htmlFor={`ref-${item.id}`} className="sr-only">
+  //             Reference file {index + 1}
+  //           </Label>
+  //           <Input
+  //             id={`ref-${item.id}`}
+  //             type="file"
+  //             accept=".pdf"
+  //             onChange={(e) =>
+  //               updateReferenceFile(item.id, e.target.files?.[0] ?? null)
+  //             }
+  //           />
+  //         </div>
+  //       )}
+  //     </div>
+  //     {index !== 0 && (
+  //       <Button
+  //         size="icon"
+  //         variant="destructive"
+  //         onClick={() => removeReferenceMaterial(item.id)}
+  //       >
+  //         <Trash2 className="h-4 w-4" />
+  //       </Button>
+  //     )}
+  //   </div>
+  // );
 
   const renderStudentFileUpload = () => (
     <div className="space-y-3">
@@ -350,7 +350,7 @@ export default function EvaluatePage() {
             {renderQuestionPaperUpload()}
 
             {/* Reference Material */}
-            <div className="space-y-5">
+            {/*<div className="space-y-5">
               <div>
                 <Label>Reference Material</Label>
                 <p className="text-sm text-muted-foreground">
@@ -368,7 +368,7 @@ export default function EvaluatePage() {
                 <Plus className="h-4 w-4 mr-2" />
                 Add Material
               </Button>
-            </div>
+            </div>*/}
 
             <Separator />
             <div className="flex justify-end">
@@ -432,7 +432,7 @@ export default function EvaluatePage() {
               <div className="space-y-3">
                 <Label>Correction Strictness</Label>
                 <div className="flex gap-2">
-                  {(["easy", "medium", "rigid"] as const).map((level) => (
+                  {(["easy", "medium", "hard"] as const).map((level) => (
                     <button
                       key={level}
                       type="button"
